@@ -1,0 +1,6 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Static HTML site: there is nothing to install or compile, so no build
+# command or Node version is set. The site files live in mundo-micas/.
+[build]
+  publish = "mundo-micas"
