@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#3B0B59" />
+  <title>Mundo Micas • Micas Toys & Micas Princess</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Great+Vibes&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --purple-dark: #3B0B59;
+      --purple-mid: #6B1E7E;
+      --magenta: #A62B87;
+      --pink-soft: #F5A8C7;
+      --gold: #E5B85C;
+      --gold-dark: #C99738;
+      --gold-light: #F7DFA0;
+      --cream-top: #FFFDF9;
+      --cream-mid: #F8F2E7;
+      --cream-bot: #F2E8D8;
+      --text-main: #2E1547;
+      --text-muted: #5E4B70;
+      --shadow-soft: 0 6px 18px rgba(59, 11, 89, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #E9DFF2;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background: linear-gradient(180deg, var(--cream-top) 0%, var(--cream-mid) 55%, var(--cream-bot) 100%);
+      position: relative;
+      padding-bottom: 94px;
+      box-shadow: 0 0 40px rgba(59, 11, 89, 0.18);
+      overflow-x: hidden;
+    }
+
+    /* ENCABEZADO 100% BANNER GENERADO (JPEG) */
+    .hero {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #3B0B59;
+      border-bottom: 3px solid var(--gold);
+      overflow: hidden;
+    }
+    .hero-art {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-hotspot-grid {
+      position: absolute;
+      left: 4.5%;
+      right: 36.5%;
+      bottom: 8%;
+      height: 36%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4%;
+      z-index: 3;
+    }
+    .hero-hotspot {
+      background: transparent;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+    .hero-hotspot:active {
+      background: rgba(247, 223, 160, 0.18);
+    }
+
+    /* ENCABEZADO SECUNDARIO UNIFICADO */
+    .sub-hero {
+      display: none;
+      background: radial-gradient(circle at 80% 30%, #A62B87 0%, #5B1470 52%, #3B0B59 100%);
+      color: #fff;
+      padding: 16px 18px 18px;
+      border-bottom: 3px solid var(--gold);
+      text-align: center;
+    }
+    .sub-hero.active { display: block; }
+    .crown { font-size: 18px; color: var(--gold-light); margin-bottom: -2px; }
+    .brand-title {
+      font-family: 'Great Vibes', 'Alex Brush', cursive;
+      font-size: 42px;
+      font-weight: 400;
+      color: var(--gold-light);
+      line-height: 1.04;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+    .brand-sub {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.94);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    /* CONTENIDO */
+    .screen { display: none; padding: 14px; }
+    .screen.active { display: block; }
+
+    /* TARJETAS UNIFICADAS CON FILIGRANAS DORADAS LIMPIAS EN SVG */
+    .mm-info-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .orn-card {
+      position: relative;
+      background: linear-gradient(180deg, #FFFDF9 0%, #FAF4E8 100%);
+      border: 1.5px solid #DFB459;
+      border-radius: 18px;
+      padding: 16px 14px 14px;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .mm-info-wrap .orn-card { margin-bottom: 0; }
+    .orn-card::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(217, 168, 78, 0.45);
+      border-radius: 14px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orn-corner {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .orn-tl { top: 2px; left: 2px; }
+    .orn-tr { top: 2px; right: 2px; transform: scaleX(-1); }
+    .orn-bl { bottom: 2px; left: 2px; transform: scaleY(-1); }
+    .orn-br { bottom: 2px; right: 2px; transform: scale(-1, -1); }
+
+    .orn-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .mm-welcome-card {
+      text-align: center;
+      padding-top: 14px;
+    }
+    .mm-crown-top {
+      font-size: 20px;
+      color: var(--gold-dark);
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+    .mm-welcome-title {
+      font-family: 'Great Vibes', 'Alex Brush', cursive;
+      font-size: 32px;
+      font-weight: 400;
+      color: var(--purple-dark);
+      line-height: 1.08;
+      margin: 0;
+    }
+    .mm-welcome-sub {
+      margin: 4px 0 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #4A2866;
+    }
+    .mm-quote {
+      margin: 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 14px;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--purple-mid);
+    }
+
+    .orn-header-ribbon {
+      background: linear-gradient(90deg, rgba(59,11,89,0) 0%, #5B2482 18%, #7E2E96 50%, #5B2482 82%, rgba(59,11,89,0) 100%);
+      color: #FFFDF8;
+      text-align: center;
+      padding: 6px 14px;
+      margin: -4px -2px 11px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .orn-header-ribbon h3 {
+      margin: 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .mm-copy {
+      margin: 0 0 10px;
+      font-size: 12.2px;
+      line-height: 1.46;
+      color: #361F4D;
+      text-align: center;
+    }
+    .mm-badges {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .mm-badge {
+      background: #FFF9EC;
+      border: 1px solid #E2C581;
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 11.2px;
+      font-weight: 600;
+      color: var(--purple-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .mm-badge--wide { grid-column: 1 / -1; }
+
+    .mm-payments-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .mm-pay-item {
+      background: #FFFDF9;
+      border: 1px solid #E2C581;
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .mm-pay-svg {
+      width: 21px;
+      height: 17px;
+      flex: 0 0 auto;
+      display: block;
+    }
+    .mm-pay-note {
+      margin: 9px 0 0;
+      font-size: 11px;
+      line-height: 1.42;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* BLOQUE WHATSAPP */
+    .mm-wa-box {
+      background: linear-gradient(120deg, #4E1B75 0%, #7C2B91 60%, #9E3391 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(59, 11, 89, 0.16);
+    }
+    .mm-wa-left { display: flex; align-items: center; gap: 9px; }
+    .mm-wa-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #25D366;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      box-shadow: 0 4px 10px rgba(37, 211, 102, 0.35);
+    }
+    .mm-wa-title { font-size: 12.2px; font-weight: 700; color: #FFFFFF; }
+    .mm-wa-sub { font-size: 10.8px; color: #F7ECFF; margin-top: 1px; }
+
+    /* CINTA TASA BCV SIN BORDE NEGRO NI MONEDA A LA DERECHA */
+    .bcv-banner {
+      background: linear-gradient(120deg, #3B0B59 0%, #6B1E7E 55%, #A62B87 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 6px 18px rgba(59, 11, 89, 0.16);
+    }
+    .bcv-left { display: flex; align-items: center; gap: 11px; }
+    .bcv-seal-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #4E1B75;
+      border: 2px solid var(--gold);
+      flex: 0 0 auto;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(229, 184, 92, 0.45);
+      display: grid;
+      place-items: center;
+    }
+    .bcv-seal {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      clip-path: circle(44% at 50% 50%);
+      transform: scale(1.16);
+      filter: contrast(1.25) saturate(1.25) brightness(0.92);
+      mix-blend-mode: lighten;
+      display: block;
+    }
+    .bcv-label { font-size: 11.5px; color: var(--gold-light); font-weight: 700; letter-spacing: 0.3px; }
+    .bcv-value {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    /* BOTONES */
+    .btn-gold {
+      background: linear-gradient(135deg, #F7DFA0 0%, #E5B85C 55%, #C99738 100%);
+      color: var(--purple-dark);
+      border: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(229, 184, 92, 0.45);
+      white-space: nowrap;
+    }
+    .btn-gold.full { width: 100%; padding: 13px; font-size: 14px; border-radius: 14px; }
+
+    /* CATÁLOGO UNIFICADO (FOTOS COMPLETAS SIN RECORTE) */
+    .search-box {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #DFB459;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      outline: none;
+      background: #FFFDF9;
+      box-shadow: var(--shadow-soft);
+    }
+    .search-box::placeholder { color: #8A769B; }
+    .filters { display: flex; gap: 7px; margin-bottom: 10px; flex-wrap: wrap; }
+    .sub-filters { margin-bottom: 12px; justify-content: center; }
+    .chip {
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1.5px solid #E2C581;
+      background: #FFF9EC;
+      color: var(--purple-dark);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip.active {
+      background: linear-gradient(135deg, #3B0B59 0%, #8A2887 100%);
+      color: var(--gold-light);
+      border-color: var(--gold);
+      box-shadow: 0 4px 10px rgba(59, 11, 89, 0.18);
+    }
+
+    .prod-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .prod-card {
+      position: relative;
+      background: linear-gradient(180deg, #FFFDF9 0%, #FAF4E8 100%);
+      border-radius: 16px;
+      padding: 9px;
+      box-shadow: var(--shadow-soft);
+      border: 1.5px solid #DFB459;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .prod-card::before {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border: 1px solid rgba(217, 168, 78, 0.35);
+      border-radius: 13px;
+      pointer-events: none;
+    }
+    .prod-img {
+      width: 100%;
+      border-radius: 11px;
+      background: #F6EFE6;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 120px;
+      font-size: 46px;
+      margin-bottom: 8px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #E2C581;
+    }
+    .prod-img img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 8px;
+    }
+    .prod-tag {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      z-index: 2;
+      background: linear-gradient(135deg, #5B2482, #8E2C96);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      font-size: 9.2px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 999px;
+    }
+    .prod-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--purple-dark);
+      line-height: 1.2;
+    }
+    .prod-brand { font-size: 10.2px; color: var(--text-muted); margin: 2px 0 6px; font-weight: 600; }
+    .prod-price-eur { font-size: 13.5px; font-weight: 700; color: var(--magenta); }
+    .prod-price-bs { font-size: 10.8px; font-weight: 600; color: var(--text-muted); margin-top: 1px; }
+
+    /* DETALLE UNIFICADO (FOTOS COMPLETAS SIN RECORTE, SIN ENTREGA) */
+    .detail-img {
+      width: 100%;
+      border-radius: 14px;
+      background: #F6EFE6;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+      font-size: 86px;
+      position: relative;
+      margin-bottom: 10px;
+      border: 1.5px solid #DFB459;
+      overflow: hidden;
+    }
+    .detail-img img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 10px;
+    }
+    .thumbs-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .thumb-btn {
+      border-radius: 11px;
+      overflow: hidden;
+      border: 1.5px solid #E2C581;
+      background: #F6EFE6;
+      padding: 3px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .thumb-btn.active {
+      border-color: var(--purple-dark);
+      box-shadow: 0 0 0 2px var(--gold);
+    }
+    .thumb-btn img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 8px;
+    }
+    .detail-store {
+      font-size: 11px;
+      color: var(--magenta);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 3px;
+    }
+    .detail-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--purple-dark);
+    }
+    .detail-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--purple-dark);
+      margin: 6px 0 10px;
+    }
+    .detail-price span { color: var(--gold-dark); }
+    .detail-desc {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    /* CARRITO UNIFICADO */
+    .order-thumb {
+      width: 50px;
+      height: 50px;
+      border-radius: 11px;
+      background: #F6EFE6;
+      border: 1px solid #E2C581;
+      padding: 3px;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .order-thumb img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
+    .cart-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(217, 168, 78, 0.35);
+    }
+    .cart-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFF9EC;
+      border: 1.5px solid #E2C581;
+      border-radius: 999px;
+      padding: 2px 7px;
+    }
+    .qty-btn {
+      background: none;
+      border: none;
+      color: var(--purple-dark);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 3px;
+    }
+
+    /* SUB-OPCIONES DE ENVÍO NACIONAL */
+    .courier-subbox {
+      display: none;
+      margin-top: 10px;
+      padding: 10px;
+      background: #FFFDF9;
+      border: 1px dashed #DFB459;
+      border-radius: 12px;
+    }
+    .courier-subbox.show { display: block; }
+    .courier-label {
+      font-size: 11.2px;
+      font-weight: 700;
+      color: var(--purple-dark);
+      margin-bottom: 7px;
+    }
+
+    .pay-selector-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .pay-option {
+      background: #FFFDF9;
+      border: 1px solid #E2C581;
+      border-radius: 10px;
+      padding: 8px 9px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11.2px;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .pay-option.active {
+      background: linear-gradient(135deg, #3B0B59 0%, #8A2887 100%);
+      border-color: var(--gold);
+      color: var(--gold-light);
+      box-shadow: 0 4px 10px rgba(59, 11, 89, 0.2);
+    }
+    .pay-box {
+      background: #FFF9EC;
+      border: 1px dashed var(--magenta);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+
+    .total-banner {
+      background: linear-gradient(120deg, #3B0B59 0%, #6B1E7E 55%, #A62B87 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 14px;
+      border: 1.5px solid var(--gold);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 6px 16px rgba(59, 11, 89, 0.16);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 430px;
+      background: rgba(255, 253, 249, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1.5px solid rgba(229, 184, 92, 0.65);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px 12px;
+      z-index: 50;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 6px 4px;
+      border-radius: 14px;
+    }
+    .nav-btn.active {
+      background: linear-gradient(135deg, #3B0B59, #A62B87);
+      color: var(--gold-light);
+    }
+    .nav-icon { font-size: 18px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+
+    <header class="hero" id="homeHero">
+      <img class="hero-art" src="./img/hero-arte.jpeg" alt="Mundo Micas - Micas Toys & Micas Princess" />
+      <div class="hero-hotspot-grid" aria-label="Accesos directos">
+        <button class="hero-hotspot" type="button" aria-label="Micas Toys" onclick="openWorld('Micas Toys')"></button>
+        <button class="hero-hotspot" type="button" aria-label="Micas Princess" onclick="openWorld('Micas Princess')"></button>
+      </div>
+    </header>
+
+    <header class="sub-hero" id="subHero">
+      <div class="crown">♛</div>
+      <h1 class="brand-title" id="headerTitle">Catálogo</h1>
+      <p class="brand-sub" id="headerSub">Precios en € / Bs (BCV)</p>
+    </header>
+
+    <!-- PANTALLA: INICIO -->
+    <section id="screen-pedidos" class="screen active">
+      <div class="mm-info-wrap">
+
+        <!-- Bienvenida -->
+        <div class="orn-card mm-welcome-card">
+          <div class="orn-content">
+            <div class="mm-crown-top">♛</div>
+            <h2 class="mm-welcome-title">Bienvenidos a Mundo Micas</h2>
+            <p class="mm-welcome-sub">Tienda Virtual (Online) · Micas Toys &amp; Micas Princess</p>
+            <p class="mm-quote">«Amor infinito, en cada detalle.»</p>
+          </div>
+        </div>
+
+        <!-- Entregas y Envíos -->
+        <div class="orn-card">
+          <div class="orn-content">
+            <div class="orn-header-ribbon">
+              <span>📍</span><h3>Entregas y Envíos</h3>
+            </div>
+            <p class="mm-copy">
+              <strong>Entregas en Sabana Grande previa cita.</strong><br />
+              ¡Puedes pasar a ver la mercancía sin compromiso, coordinando previamente!
+            </p>
+            <div class="mm-badges">
+              <div class="mm-badge"><span>📍</span> Pickup Sabana Grande</div>
+              <div class="mm-badge"><span>🛵</span> Delivery Caracas</div>
+              <div class="mm-badge mm-badge--wide"><span>📦</span> MRW · Zoom · Tealca</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formas de Pago Aceptadas -->
+        <div class="orn-card">
+          <div class="orn-content">
+            <div class="orn-header-ribbon">
+              <span>💰</span><h3>Formas de Pago Aceptadas</h3>
+            </div>
+
+            <div class="mm-payments-grid">
+              <div class="mm-pay-item">
+                <svg class="mm-pay-svg" viewBox="0 0 28 20" aria-hidden="true">
+                  <rect x="1" y="2" width="26" height="16" rx="3" fill="#2E8B57" />
+                  <circle cx="14" cy="10" r="4.5" fill="#A7F3D0" />
+                  <text x="14" y="13" text-anchor="middle" font-size="7.5" font-weight="800" fill="#14532D">$</text>
+                </svg>
+                Divisas en efectivo
+              </div>
+              <div class="mm-pay-item">
+                <svg class="mm-pay-svg" viewBox="0 0 28 20" aria-hidden="true">
+                  <path d="M16.5 1.5L7.5 11.5h5.2L11.5 18.5l9-10h-5.2L16.5 1.5z" fill="#7C3AED" />
+                </svg>
+                Zelle
+              </div>
+              <div class="mm-pay-item">
+                <svg class="mm-pay-svg" viewBox="0 0 28 20" aria-hidden="true">
+                  <path d="M10.5 3h7.2c3.2 0 5.1 1.7 4.6 4.7-.5 3.1-2.8 4.8-6 4.8h-2.1l-.7 4.5H9.5L10.5 3z" fill="#1D4ED8" />
+                  <path d="M7.5 5.5h7.2c3.2 0 5.1 1.7 4.6 4.7-.5 3.1-2.8 4.8-6 4.8h-2.1l-.7 2H6.5l1-11.5z" fill="#38BDF8" opacity="0.85" />
+                </svg>
+                PayPal
+              </div>
+              <div class="mm-pay-item">
+                <svg class="mm-pay-svg" viewBox="0 0 28 20" aria-hidden="true">
+                  <rect x="3" y="2" width="22" height="16" rx="2.5" fill="#0F766E" />
+                  <rect x="6" y="5" width="4.5" height="4" rx="0.8" fill="#FFFFFF" />
+                  <rect x="11.8" y="5" width="4.5" height="4" rx="0.8" fill="#FFFFFF" />
+                  <rect x="17.5" y="5" width="4.5" height="4" rx="0.8" fill="#FFFFFF" />
+                  <rect x="6" y="11" width="4.5" height="4" rx="0.8" fill="#99F6E4" />
+                  <rect x="11.8" y="11" width="4.5" height="4" rx="0.8" fill="#99F6E4" />
+                  <rect x="17.5" y="11" width="4.5" height="4" rx="0.8" fill="#99F6E4" />
+                </svg>
+                Facebank
+              </div>
+              <div class="mm-pay-item">
+                <svg class="mm-pay-svg" viewBox="0 0 28 20" aria-hidden="true">
+                  <rect x="2" y="3" width="24" height="14" rx="4" fill="#2563EB" />
+                  <rect x="6" y="7" width="16" height="2.4" rx="1.2" fill="#FFFFFF" />
+                  <rect x="6" y="11.2" width="11" height="2.2" rx="1.1" fill="#DBEAFE" />
+                </svg>
+                PipolPay
+              </div>
+              <div class="mm-pay-item">
+                <svg class="mm-pay-svg" viewBox="0 0 28 20" aria-hidden="true">
+                  <path d="M14 2.5l3.2 3.2-3.2 3.2-3.2-3.2L14 2.5zm0 8.6l3.2 3.2-3.2 3.2-3.2-3.2 3.2-3.2zM6.2 6.8l2.5 2.5-2.5 2.5-2.5-2.5 2.5-2.5zm15.6 0l2.5 2.5-2.5 2.5-2.5-2.5 2.5-2.5z" fill="#D97706" />
+                </svg>
+                Binance
+              </div>
+              <div class="mm-pay-item">
+                <svg class="mm-pay-svg" viewBox="0 0 28 20" aria-hidden="true">
+                  <path d="M14 17.5C7.2 13.1 4 9.7 4 6.5 4 4.1 5.9 2.5 8.3 2.5c1.6 0 3.1.8 3.9 2.1.8-1.3 2.3-2.1 3.9-2.1 2.4 0 4.3 1.6 4.3 4 0 3.2-3.2 6.6-6.4 11z" fill="#7E22CE" />
+                </svg>
+                Zinli
+              </div>
+              <div class="mm-pay-item">
+                <svg class="mm-pay-svg" viewBox="0 0 28 20" aria-hidden="true">
+                  <rect x="4" y="2" width="20" height="16" rx="3" fill="#BE123C" />
+                  <rect x="7.5" y="5.5" width="13" height="3.5" rx="1" fill="#FFE4E6" />
+                  <circle cx="9.5" cy="13" r="1.4" fill="#FFFFFF" />
+                  <circle cx="14" cy="13" r="1.4" fill="#FFFFFF" />
+                  <circle cx="18.5" cy="13" r="1.4" fill="#FFFFFF" />
+                </svg>
+                Pago Móvil
+              </div>
+            </div>
+
+            <p class="mm-pay-note">
+              Los datos de pago se comparten por WhatsApp al confirmar tu pedido. Envíanos tu comprobante para verificar.
+            </p>
+          </div>
+        </div>
+
+        <!-- WhatsApp -->
+        <div class="mm-wa-box">
+          <div class="mm-wa-left">
+            <div class="mm-wa-badge" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="#FFFFFF">
+                <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.47 0 .12 5.35.12 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.59 0 11.94-5.35 11.94-11.94 0-3.19-1.24-6.19-3.49-8.42zM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.72.98.99-3.63-.24-.37a9.83 9.83 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.89-9.89 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
+              </svg>
+            </div>
+            <div>
+              <div class="mm-wa-title">¿Dudas o deseas agendar cita?</div>
+              <div class="mm-wa-sub">Escríbenos directo por WhatsApp</div>
+            </div>
+          </div>
+          <button type="button" class="btn-gold" onclick="sendWhatsAppDirect()">Abrir WhatsApp</button>
+        </div>
+
+        <!-- Tasa BCV (sin borde negro ni moneda a la derecha) -->
+        <div class="bcv-banner">
+          <div class="bcv-left">
+            <div class="bcv-seal-wrap">
+              <img class="bcv-seal" src="./img/bcv-sello.jpeg" alt="Sello BCV" onerror="this.parentElement.style.display='none'" />
+            </div>
+            <div>
+              <div class="bcv-label">Tasa BCV</div>
+              <div class="bcv-value" id="bcvText">1 € = 1.050,00 Bs</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PANTALLA: CATÁLOGO -->
+    <section id="screen-catalogo" class="screen">
+      <input type="text" class="search-box" id="searchInput" placeholder="Buscar en Mundo Micas..." oninput="renderCatalog()" />
+      <div class="filters">
+        <button type="button" class="chip active" id="chip-all" onclick="setFilter('Todos')">Todos</button>
+        <button type="button" class="chip" id="chip-toys" onclick="setFilter('Micas Toys')">Micas Toys</button>
+        <button type="button" class="chip" id="chip-princess" onclick="setFilter('Micas Princess')">Micas Princess</button>
+      </div>
+      <div class="filters sub-filters" id="rebornFilters">
+        <button type="button" class="chip active" id="rchip-all" onclick="setRebornFilter('Todos')">Todo</button>
+        <button type="button" class="chip" id="rchip-clasica" onclick="setRebornFilter('Baby Reborn Clásica')">Baby Reborn Clásica</button>
+        <button type="button" class="chip" id="rchip-platinum" onclick="setRebornFilter('Baby Reborn Platinum')">Baby Reborn Platinum</button>
+      </div>
+      <div class="prod-grid" id="catalogGrid"></div>
+    </section>
+
+    <!-- PANTALLA: DETALLE -->
+    <section id="screen-detalle" class="screen">
+      <div class="orn-card" id="detailCard"></div>
+    </section>
+
+    <!-- PANTALLA: CARRITO -->
+    <section id="screen-carrito" class="screen">
+      <div class="orn-card">
+        <div class="orn-content">
+          <div class="orn-header-ribbon">
+            <span>🛒</span><h3>Tu Carrito</h3>
+          </div>
+          <div id="cartItems"></div>
+        </div>
+      </div>
+
+      <div class="orn-card">
+        <div class="orn-content">
+          <div class="orn-header-ribbon">
+            <span>📍</span><h3>Entrega</h3>
+          </div>
+          <div class="filters" style="margin-bottom:0; justify-content:center;">
+            <button type="button" class="chip active" onclick="setShipping(this, 'Pickup Sabana Grande')">Pickup Sabana Grande</button>
+            <button type="button" class="chip" onclick="setShipping(this, 'Delivery Caracas')">Delivery Caracas</button>
+            <button type="button" class="chip" onclick="setShipping(this, 'Envío Nacional')">Envío Nacional</button>
+          </div>
+
+          <div class="courier-subbox" id="courierSubbox">
+            <div class="courier-label">Selecciona la agencia de envío:</div>
+            <div class="filters" style="margin-bottom:0; justify-content:center;">
+              <button type="button" class="chip active" onclick="setCourier(this, 'MRW')">📦 MRW</button>
+              <button type="button" class="chip" onclick="setCourier(this, 'Zoom')">📦 Zoom</button>
+              <button type="button" class="chip" onclick="setCourier(this, 'Tealca')">📦 Tealca</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="orn-card">
+        <div class="orn-content">
+          <div class="orn-header-ribbon">
+            <span>💰</span><h3>Método de Pago</h3>
+          </div>
+          <div class="pay-selector-grid" id="paymentSelector">
+            <button type="button" class="pay-option active" onclick="selectPayment(this, 'Divisas en efectivo')">💵 Divisas en efectivo</button>
+            <button type="button" class="pay-option" onclick="selectPayment(this, 'Zelle')">⚡ Zelle</button>
+            <button type="button" class="pay-option" onclick="selectPayment(this, 'PayPal')">🅿️ PayPal</button>
+            <button type="button" class="pay-option" onclick="selectPayment(this, 'Facebank')">🏦 Facebank</button>
+            <button type="button" class="pay-option" onclick="selectPayment(this, 'PipolPay')">💳 PipolPay</button>
+            <button type="button" class="pay-option" onclick="selectPayment(this, 'Binance')">🟡 Binance</button>
+            <button type="button" class="pay-option" onclick="selectPayment(this, 'Zinli')">💜 Zinli</button>
+            <button type="button" class="pay-option" onclick="selectPayment(this, 'Pago Móvil')">📱 Pago Móvil</button>
+          </div>
+          <div class="pay-box" id="paymentInfo"></div>
+        </div>
+      </div>
+
+      <div class="total-banner">
+        <div>
+          <div style="font-size:11.5px; color:#F7DFA0; font-weight:600;">Total a pagar</div>
+          <div style="font-family:'Playfair Display',Georgia,serif; font-size:19px; font-weight:700;" id="cartTotalEur">0,00 €</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:11px; opacity:0.9;">Equivalente Bs (BCV)</div>
+          <div style="font-family:'Playfair Display',Georgia,serif; font-size:16.5px; font-weight:700; color:#F7DFA0;" id="cartTotalBs">0,00 Bs</div>
+        </div>
+      </div>
+
+      <button class="btn-gold full" onclick="sendCartWhatsApp()">📲 Enviar pedido por WhatsApp</button>
+    </section>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" id="nav-pedidos" onclick="go('pedidos')">
+        <span class="nav-icon">🏠</span><span>Inicio</span>
+      </button>
+      <button class="nav-btn" id="nav-catalogo" onclick="go('catalogo')">
+        <span class="nav-icon">⊞</span><span>Catálogo</span>
+      </button>
+      <button class="nav-btn" id="nav-detalle" onclick="go('detalle')">
+        <span class="nav-icon">📄</span><span>Detalle</span>
+      </button>
+      <button class="nav-btn" id="nav-carrito" onclick="go('carrito')">
+        <span class="nav-icon">🛒</span><span>Carrito (<span id="cartCount">0</span>)</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    const REBORN_CLASICA_DESC = "Bebé reborn de silicona clásica, llena de ternura y detalles realistas. Incluye chupón, pañal y certificado de nacimiento.";
+    const REBORN_PLATINUM_DESC = "Bebé reborn de silicona platino de acabado ultra realista. Incluye chupón, pañal y certificado de nacimiento.";
+
+    const CONFIG = {
+      tasaBCV: 1050.00,
+      whatsapp: "584164353677",
+      pagoMovil: {
+        titular: "Natasha Pestana",
+        cedula: "V-16.705.902",
+        telefono: "0424-204.06.07",
+        banco: "0105 - Banco Mercantil C.A."
+      },
+      productos: [
+        {
+          id: 1,
+          nombre: "Baby Reborn Charlotte",
+          tienda: "Micas Toys",
+          linea: "Baby Reborn Clásica",
+          precioEur: 100.00,
+          emoji: "👶",
+          foto: "./img/rebornclasica-charlotte.jpeg",
+          variantes: [
+            "./img/rebornclasica-charlotte.jpeg",
+            "./img/rebornclasica-charlotte1.jpeg",
+            "./img/rebornclasica-charlotte2.jpeg",
+            "./img/rebornclasica-charlotte3.jpeg"
+          ],
+          etiqueta: "Disponible",
+          desc: REBORN_CLASICA_DESC
+        },
+        {
+          id: 2,
+          nombre: "Baby Reborn Daniel",
+          tienda: "Micas Toys",
+          linea: "Baby Reborn Clásica",
+          precioEur: 100.00,
+          emoji: "🍼",
+          foto: "./img/rebornclasica-daniel.jpeg",
+          variantes: [
+            "./img/rebornclasica-daniel.jpeg",
+            "./img/rebornclasica-daniel1.jpeg",
+            "./img/rebornclasica-daniel2.jpeg",
+            "./img/rebornclasica-daniel3.jpeg"
+          ],
+          etiqueta: "Disponible",
+          desc: REBORN_CLASICA_DESC
+        },
+        {
+          id: 3,
+          nombre: "Baby Reborn Daniela",
+          tienda: "Micas Toys",
+          linea: "Baby Reborn Clásica",
+          precioEur: 100.00,
+          emoji: "👶",
+          foto: "./img/rebornclasica-daniela.jpeg",
+          variantes: [
+            "./img/rebornclasica-daniela.jpeg",
+            "./img/rebornclasica-daniela1.jpeg",
+            "./img/rebornclasica-daniela2.jpeg",
+            "./img/rebornclasica-daniela3.jpeg",
+            "./img/rebornclasica-daniela4.jpeg"
+          ],
+          etiqueta: "Disponible",
+          desc: REBORN_CLASICA_DESC
+        },
+        {
+          id: 4,
+          nombre: "Baby Reborn Dubraska",
+          tienda: "Micas Toys",
+          linea: "Baby Reborn Clásica",
+          precioEur: 100.00,
+          emoji: "👶",
+          foto: "./img/rebornclasica-dubraska.jpeg",
+          variantes: [
+            "./img/rebornclasica-dubraska.jpeg",
+            "./img/rebornclasica-dubraska1.jpeg",
+            "./img/rebornclasica-dubraska2.jpeg",
+            "./img/rebornclasica-dubraska3.jpeg"
+          ],
+          etiqueta: "Disponible",
+          desc: REBORN_CLASICA_DESC
+        },
+        {
+          id: 5,
+          nombre: "Baby Reborn Fernanda",
+          tienda: "Micas Toys",
+          linea: "Baby Reborn Clásica",
+          precioEur: 100.00,
+          emoji: "👶",
+          foto: "./img/rebornclasica-fernanda.jpeg",
+          variantes: [
+            "./img/rebornclasica-fernanda.jpeg",
+            "./img/rebornclasica-fernanda1.jpeg",
+            "./img/rebornclasica-fernanda2.jpeg",
+            "./img/rebornclasica-fernanda3.jpeg",
+            "./img/rebornclasica-fernanda4.jpeg"
+          ],
+          etiqueta: "Disponible",
+          desc: REBORN_CLASICA_DESC
+        },
+        {
+          id: 6,
+          nombre: "Baby Reborn Fernando",
+          tienda: "Micas Toys",
+          linea: "Baby Reborn Clásica",
+          precioEur: 100.00,
+          emoji: "🍼",
+          foto: "./img/rebornclasica-fernando.jpeg",
+          variantes: [
+            "./img/rebornclasica-fernando.jpeg",
+            "./img/rebornclasica-fernando1.jpeg",
+            "./img/rebornclasica-fernando2.jpeg",
+            "./img/rebornclasica-fernando3.jpeg",
+            "./img/rebornclasica-fernando4.jpeg"
+          ],
+          etiqueta: "Disponible",
+          desc: REBORN_CLASICA_DESC
+        },
+        {
+          id: 7,
+          nombre: "Baby Reborn Gabriela",
+          tienda: "Micas Toys",
+          linea: "Baby Reborn Clásica",
+          precioEur: 100.00,
+          emoji: "👶",
+          foto: "./img/rebornclasica-gabriela.jpeg",
+          variantes: [
+            "./img/rebornclasica-gabriela.jpeg",
+            "./img/rebornclasica-gabriela1.jpeg",
+            "./img/rebornclasica-gabriela2.jpeg",
+            "./img/rebornclasica-gabriela3.jpeg",
+            "./img/rebornclasica-gabriela4.jpeg"
+          ],
+          etiqueta: "Disponible",
+          desc: REBORN_CLASICA_DESC
+        },
+        {
+          id: 8,
+          nombre: "Baby Reborn Guillermo",
+          tienda: "Micas Toys",
+          linea: "Baby Reborn Clásica",
+          precioEur: 100.00,
+          emoji: "🍼",
+          foto: "./img/rebornclasica-guillermo.jpeg",
+          variantes: [
+            "./img/rebornclasica-guillermo.jpeg",
+            "./img/rebornclasica-guillermo1.jpeg",
+            "./img/rebornclasica-guillermo2.jpeg",
+            "./img/rebornclasica-guillermo3.jpeg"
+          ],
+          etiqueta: "Disponible",
+          desc: REBORN_CLASICA_DESC
+        },
+        {
+          id: 9,
+          nombre: "Baby Reborn Isabelle",
+          tienda: "Micas Toys",
+          linea: "Baby Reborn Clásica",
+          precioEur: 100.00,
+          emoji: "👶",
+          foto: "./img/rebornclasica-isabelle.jpeg",
+          variantes: [
+            "./img/rebornclasica-isabelle.jpeg",
+            "./img/rebornclasica-isabelle1.jpeg",
+            "./img/rebornclasica-isabelle2.jpeg",
+            "./img/rebornclasica-isabelle3.jpeg"
+          ],
+          etiqueta: "Disponible",
+          desc: REBORN_CLASICA_DESC
+        },
+        {
+          id: 10,
+          nombre: "Baby Reborn Lucía",
+          tienda: "Micas Toys",
+          linea: "Baby Reborn Clásica",
+          precioEur: 100.00,
+          emoji: "👶",
+          foto: "./img/rebornclasica-lucia.jpeg",
+          variantes: [
+            "./img/rebornclasica-lucia.jpeg",
+            "./img/rebornclasica-lucia1.jpeg",
+            "./img/rebornclasica-lucia2.jpeg",
+            "./img/rebornclasica-lucia3.jpeg",
+            "./img/rebornclasica-lucia4.jpeg"
+          ],
+          etiqueta: "Disponible",
+          desc: REBORN_CLASICA_DESC
+        },
+        {
+          id: 11,
+          nombre: "Baby Reborn Sebastián",
+          tienda: "Micas Toys",
+          linea: "Baby Reborn Clásica",
+          precioEur: 100.00,
+          emoji: "🍼",
+          foto: "./img/rebornclasica-sebastian.jpeg",
+          variantes: [
+            "./img/rebornclasica-sebastian.jpeg",
+            "./img/rebornclasica-sebastian1.jpeg",
+            "./img/rebornclasica-sebastian2.jpeg",
+            "./img/rebornclasica-sebastian3.jpeg"
+          ],
+          etiqueta: "Disponible",
+          desc: REBORN_CLASICA_DESC
+        },
+        {
+          id: 12,
+          nombre: "Baby Reborn Stefani",
+          tienda: "Micas Toys",
+          linea: "Baby Reborn Clásica",
+          precioEur: 100.00,
+          emoji: "👶",
+          foto: "./img/rebornclasica-stefani.jpeg",
+          variantes: [
+            "./img/rebornclasica-stefani.jpeg",
+            "./img/rebornclasica-stefani1.jpeg",
+            "./img/rebornclasica-stefani2.jpeg",
+            "./img/rebornclasica-stefani3.jpeg"
+          ],
+          etiqueta: "Disponible",
+          desc: REBORN_CLASICA_DESC
+        },
+        {
+          id: 13,
+          nombre: "Baby Reborn Valentina",
+          tienda: "Micas Toys",
+          linea: "Baby Reborn Clásica",
+          precioEur: 100.00,
+          emoji: "👶",
+          foto: "./img/rebornclasica-valentina.jpeg",
+          variantes: [
+            "./img/rebornclasica-valentina.jpeg",
+            "./img/rebornclasica-valentina1.jpeg",
+            "./img/rebornclasica-valentina2.jpeg",
+            "./img/rebornclasica-valentina3.jpeg"
+          ],
+          etiqueta: "Disponible",
+          desc: REBORN_CLASICA_DESC
+        },
+        {
+          id: 14,
+          nombre: "Baby Reborn Victoria",
+          tienda: "Micas Toys",
+          linea: "Baby Reborn Clásica",
+          precioEur: 100.00,
+          emoji: "👶",
+          foto: "./img/rebornclasica-victoria.jpeg",
+          variantes: [
+            "./img/rebornclasica-victoria.jpeg",
+            "./img/rebornclasica-victoria1.jpeg",
+            "./img/rebornclasica-victoria2.jpeg",
+            "./img/rebornclasica-victoria3.jpeg",
+            "./img/rebornclasica-victoria4.jpeg"
+          ],
+          etiqueta: "Disponible",
+          desc: REBORN_CLASICA_DESC
+        },
+        {
+          id: 15,
+          nombre: "Vestido Princesa",
+          tienda: "Micas Princess",
+          linea: "Accesorio",
+          precioEur: 48.75,
+          emoji: "👗",
+          foto: "",
+          variantes: [],
+          etiqueta: "Nuevo",
+          desc: "Vestido de princesa para niñas. Disponible para entrega o envío."
+        },
+        {
+          id: 16,
+          nombre: "Corona Real",
+          tienda: "Micas Princess",
+          linea: "Accesorio",
+          precioEur: 26.90,
+          emoji: "👑",
+          foto: "",
+          variantes: [],
+          etiqueta: "Popular",
+          desc: "Corona real con brillos dorados y pedrería."
+        }
+      ]
+    };
+
+    const ORN_CORNERS_SVG = `
+      <svg class="orn-corner orn-tl" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M4 44V18C4 9.2 9.2 4 18 4H44" fill="none" stroke="#C99738" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M8 26C8 14 14 8 26 8" fill="none" stroke="#E5B85C" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="10" cy="10" r="2.2" fill="#E5B85C"/>
+      </svg>
+      <svg class="orn-corner orn-tr" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M4 44V18C4 9.2 9.2 4 18 4H44" fill="none" stroke="#C99738" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M8 26C8 14 14 8 26 8" fill="none" stroke="#E5B85C" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="10" cy="10" r="2.2" fill="#E5B85C"/>
+      </svg>
+      <svg class="orn-corner orn-bl" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M4 44V18C4 9.2 9.2 4 18 4H44" fill="none" stroke="#C99738" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M8 26C8 14 14 8 26 8" fill="none" stroke="#E5B85C" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="10" cy="10" r="2.2" fill="#E5B85C"/>
+      </svg>
+      <svg class="orn-corner orn-br" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M4 44V18C4 9.2 9.2 4 18 4H44" fill="none" stroke="#C99738" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M8 26C8 14 14 8 26 8" fill="none" stroke="#E5B85C" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="10" cy="10" r="2.2" fill="#E5B85C"/>
+      </svg>
+    `;
+
+    function applyOrnCorners() {
+      document.querySelectorAll('.orn-card').forEach(card => {
+        if (!card.querySelector('.orn-corner')) {
+          card.insertAdjacentHTML('afterbegin', ORN_CORNERS_SVG);
+        }
+      });
+    }
+
+    let currentFilter = 'Todos';
+    let currentRebornFilter = 'Todos';
+    let selectedProduct = CONFIG.productos[0];
+    let selectedVariant = CONFIG.productos[0].foto;
+    let selectedShipping = 'Pickup Sabana Grande';
+    let selectedCourier = 'MRW';
+    let selectedPayment = 'Divisas en efectivo';
+    let cart = [];
+
+    function fmt(num) { return num.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function toBs(eur) { return fmt(eur * CONFIG.tasaBCV) + ' Bs'; }
+    function toEur(eur) { return fmt(eur) + ' €'; }
+
+    function mediaHtml(src, emoji, alt) {
+      return src
+        ? `<img src="${src}" alt="${alt}" onerror="this.remove()" />${emoji}`
+        : emoji;
+    }
+
+    function go(screen) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-' + screen).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('nav-' + screen).classList.add('active');
+
+      const homeHero = document.getElementById('homeHero');
+      const subHero = document.getElementById('subHero');
+      const title = document.getElementById('headerTitle');
+      const sub = document.getElementById('headerSub');
+
+      if (screen === 'pedidos') {
+        homeHero.style.display = 'block';
+        subHero.classList.remove('active');
+      } else {
+        homeHero.style.display = 'none';
+        subHero.classList.add('active');
+        if (screen === 'catalogo') {
+          title.textContent = 'Catálogo';
+          sub.textContent = 'Precios en € / Bs (BCV)';
+        } else if (screen === 'detalle') {
+          title.textContent = 'Detalle';
+          sub.textContent = selectedProduct.tienda;
+          renderDetail();
+        } else if (screen === 'carrito') {
+          title.textContent = 'Carrito';
+          sub.textContent = 'Resumen de tu pedido';
+          renderCart();
+        }
+      }
+      applyOrnCorners();
+      window.scrollTo(0, 0);
+    }
+
+    function openWorld(world) { setFilter(world); go('catalogo'); }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.getElementById('chip-all').classList.toggle('active', filter === 'Todos');
+      document.getElementById('chip-toys').classList.toggle('active', filter === 'Micas Toys');
+      document.getElementById('chip-princess').classList.toggle('active', filter === 'Micas Princess');
+      renderCatalog();
+    }
+
+    function setRebornFilter(linea) {
+      currentRebornFilter = linea;
+      document.getElementById('rchip-all').classList.toggle('active', linea === 'Todos');
+      document.getElementById('rchip-clasica').classList.toggle('active', linea === 'Baby Reborn Clásica');
+      document.getElementById('rchip-platinum').classList.toggle('active', linea === 'Baby Reborn Platinum');
+      renderCatalog();
+    }
+
+    function renderHomeRate() {
+      document.getElementById('bcvText').textContent = `1 € = ${fmt(CONFIG.tasaBCV)} Bs`;
+    }
+
+    function renderCatalog() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const rebornBar = document.getElementById('rebornFilters');
+      rebornBar.style.display = currentFilter === 'Micas Princess' ? 'none' : 'flex';
+
+      const filtered = CONFIG.productos.filter(p => {
+        const matchTienda = currentFilter === 'Todos' || p.tienda === currentFilter;
+        const matchLinea =
+          currentFilter === 'Micas Princess' ||
+          p.tienda !== 'Micas Toys' ||
+          currentRebornFilter === 'Todos' ||
+          p.linea === currentRebornFilter;
+        const matchQuery =
+          p.nombre.toLowerCase().includes(q) ||
+          p.tienda.toLowerCase().includes(q) ||
+          p.linea.toLowerCase().includes(q);
+        return matchTienda && matchLinea && matchQuery;
+      });
+
+      const grid = document.getElementById('catalogGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="orn-card" style="grid-column:1 / -1; text-align:center;"><div class="orn-content"><p class="mm-copy" style="margin:0;">No hay modelos en esta línea por el momento.</p></div></div>`;
+        applyOrnCorners();
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="prod-card" onclick="openDetail(${p.id})">
+          <div class="prod-img">
+            <span class="prod-tag">${p.etiqueta}</span>
+            ${mediaHtml(p.foto, p.emoji, p.nombre)}
+          </div>
+          <div class="prod-title">${p.nombre}</div>
+          <div class="prod-brand">${p.tienda}</div>
+          <div class="prod-price-eur">${toEur(p.precioEur)}</div>
+          <div class="prod-price-bs">${toBs(p.precioEur)}</div>
+        </div>
+      `).join('');
+    }
+
+    function openDetail(id) {
+      selectedProduct = CONFIG.productos.find(p => p.id === id) || CONFIG.productos[0];
+      selectedVariant = selectedProduct.foto;
+      go('detalle');
+    }
+
+    function selectVariant(src) {
+      selectedVariant = src;
+      renderDetail();
+    }
+
+    function renderDetail() {
+      const p = selectedProduct;
+      const activeSrc = selectedVariant || p.foto;
+      const thumbsHtml = (p.variantes && p.variantes.length > 0)
+        ? `<div class="thumbs-row">${p.variantes.map((src, idx) => `
+            <button type="button" class="thumb-btn ${src === activeSrc ? 'active' : ''}" onclick="selectVariant('${src}')">
+              <img src="${src}" alt="${p.nombre} vista ${idx + 1}" onerror="this.parentElement.style.display='none'" />
+            </button>
+          `).join('')}</div>`
+        : '';
+
+      document.getElementById('detailCard').innerHTML = `
+        ${ORN_CORNERS_SVG}
+        <div class="orn-content">
+          <div class="detail-img">
+            <span class="prod-tag" style="font-size:10.5px; padding:4px 10px;">${p.etiqueta}</span>
+            ${mediaHtml(activeSrc, p.emoji, p.nombre)}
+          </div>
+          ${thumbsHtml}
+          <div class="detail-store">${p.tienda}</div>
+          <div class="detail-title">${p.nombre}</div>
+          <div class="detail-price">
+            ${toEur(p.precioEur)} <span>/ ${toBs(p.precioEur)}</span>
+          </div>
+          <p class="detail-desc">${p.desc}</p>
+          <button class="btn-gold full" onclick="addToCart(${p.id})">🛒 Agregar al carrito</button>
+        </div>
+      `;
+    }
+
+    function addToCart(id) {
+      const found = cart.find(c => c.id === id);
+      if (found) found.qty++;
+      else cart.push({ id, qty: 1 });
+      updateCartBadge();
+      go('carrito');
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(c => c.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+      updateCartBadge();
+      renderCart();
+    }
+
+    function updateCartBadge() {
+      document.getElementById('cartCount').textContent = cart.reduce((sum, i) => sum + i.qty, 0);
+    }
+
+    function setShipping(btn, label) {
+      selectedShipping = label;
+      btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('courierSubbox').classList.toggle('show', label === 'Envío Nacional');
+    }
+
+    function setCourier(btn, courier) {
+      selectedCourier = courier;
+      btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function selectPayment(btn, method) {
+      selectedPayment = method;
+      document.querySelectorAll('#paymentSelector .pay-option').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPaymentInfo();
+    }
+
+    function renderPaymentInfo() {
+      const box = document.getElementById('paymentInfo');
+      if (selectedPayment === 'Divisas en efectivo') {
+        box.innerHTML = `<strong>💵 Divisas en efectivo</strong><br>Billetes en buen estado (sin tachaduras ni roturas). Se cancela al momento de la entrega.`;
+      } else if (selectedPayment === 'Pago Móvil') {
+        box.innerHTML = `<strong>Datos de pago móvil:</strong><br>${CONFIG.pagoMovil.titular}<br>${CONFIG.pagoMovil.cedula}<br>${CONFIG.pagoMovil.telefono}<br>${CONFIG.pagoMovil.banco}<br><br><em>Envíanos tu comprobante para verificar.</em>`;
+      } else {
+        box.innerHTML = `<strong>${selectedPayment}</strong><br>Los datos de pago se comparten por WhatsApp al confirmar tu pedido. Envíanos tu comprobante para verificar.`;
+      }
+    }
+
+    function renderCart() {
+      renderPaymentInfo();
+      if (cart.length === 0) {
+        document.getElementById('cartItems').innerHTML = `<p style="font-size:13px; color:var(--text-muted); text-align:center;">Tu carrito está vacío.</p>`;
+        document.getElementById('cartTotalEur').textContent = '0,00 €';
+        document.getElementById('cartTotalBs').textContent = '0,00 Bs';
+        return;
+      }
+      let totalEur = 0;
+      document.getElementById('cartItems').innerHTML = cart.map(item => {
+        const p = CONFIG.productos.find(x => x.id === item.id);
+        const sub = p.precioEur * item.qty;
+        totalEur += sub;
+        return `
+          <div class="cart-row">
+            <div class="order-thumb">${mediaHtml(p.foto, p.emoji, p.nombre)}</div>
+            <div style="flex:1;">
+              <div style="font-family:'Playfair Display',Georgia,serif; font-size:14px; font-weight:700; color:var(--purple-dark);">${p.nombre}</div>
+              <div style="font-size:11.2px; color:var(--text-muted); font-weight:600;">${toEur(sub)} / ${toBs(sub)}</div>
+            </div>
+            <div class="qty-box">
+              <button class="qty-btn" onclick="changeQty(${p.id}, -1)">−</button>
+              <span style="font-size:12px; font-weight:700; color:var(--purple-dark);">${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${p.id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('cartTotalEur').textContent = toEur(totalEur);
+      document.getElementById('cartTotalBs').textContent = toBs(totalEur);
+    }
+
+    function sendWhatsAppDirect() {
+      const msg = "¡Bienvenidos a Mundo Micas! ✨ Tu mensaje será atendido por orden de llegada. Mientras tanto, cuéntanos en qué te podemos ayudar (consultas, pedidos o cita en Sabana Grande).";
+      window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function sendCartWhatsApp() {
+      if (cart.length === 0) return sendWhatsAppDirect();
+      let totalEur = 0;
+      const lines = cart.map(i => {
+        const p = CONFIG.productos.find(x => x.id === i.id);
+        const sub = p.precioEur * i.qty;
+        totalEur += sub;
+        return `• ${i.qty}x ${p.nombre} (${toEur(sub)} / ${toBs(sub)})`;
+      }).join('\n');
+      const entregaText = selectedShipping === 'Envío Nacional'
+        ? `Envío Nacional (${selectedCourier})`
+        : selectedShipping;
+      const msg = `¡Hola Mundo Micas! Quisiera realizar este pedido:\n\n${lines}\n\n*Total:* ${toEur(totalEur)} / ${toBs(totalEur)}\n*Tasa BCV:* ${fmt(CONFIG.tasaBCV)} Bs/€\n*Entrega:* ${entregaText}\n*Método de pago:* ${selectedPayment}`;
+      window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    applyOrnCorners();
+    renderHomeRate();
+    renderCatalog();
+    renderCart();
+    updateCartBadge();
+  </script>
+</body>
+</html>
