@@ -1525,7 +1525,7 @@
       const entregaText = selectedShipping === 'Envío Nacional'
         ? `Envío Nacional (${selectedCourier})`
         : selectedShipping;
-      const msg = `¡Hola Mundo Micas! Quisiera realizar este pedido:\n\n${lines}\n\n*Total:* ${toEur(totalEur)} / ${toBs(totalEur)}\n*Tasa BCV:* ${fmt(CONFIG.tasaBCV)} Bs/€\n*Entrega:* ${entregaText}\n*Método de pago:* ${selectedPayment}`;
+      const msg = `¡Hola Mundo Micas! Quisiera realizar este pedido:\n\n${lines}\n\n*Total:* ${toEur(totalEur)} / ${toBs(totalEur)}\n*Entrega:* ${entregaText}\n*Método de pago:* ${selectedPayment}`;
       window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
