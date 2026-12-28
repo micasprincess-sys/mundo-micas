@@ -150,32 +150,18 @@ jobs:
           if not tasa_eur:
               raise RuntimeError("No se pudo obtener la tasa del Euro desde BCV ni desde las APIs de respaldo.")
 
-          anterior = {}
-          if ruta_archivo.exists():
-              try:
-                  anterior = json.loads(ruta_archivo.read_text(encoding="utf-8"))
-              except Exception:
-                  anterior = {}
-
-          ahora_utc = datetime.datetime.now(datetime.timezone.utc).isoformat()
+          fecha_hoy = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-4))).strftime("%Y-%m-%d")
           payload = {
-              "moneda": "EUR",
-              "tasa_eur_bs": tasa_eur,
-              "fuente": fuente,
-              "actualizado_utc": ahora_utc,
+              "eur_ves": round(float(tasa_eur), 2),
+              "actualizado": fecha_hoy,
           }
 
           ruta_archivo.parent.mkdir(parents=True, exist_ok=True)
-
-          # Solo reescribir si cambió la tasa (o si el archivo no existía)
-          if anterior.get("tasa_eur_bs") != tasa_eur or not ruta_archivo.exists():
-              ruta_archivo.write_text(
-                  json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
-                  encoding="utf-8",
-              )
-              print(f"Actualizado {ruta_archivo}: EUR = {tasa_eur} Bs ({fuente})")
-          else:
-              print(f"Sin cambios en tasa EUR ({tasa_eur} Bs). No se reescribe {ruta_archivo}.")
+          ruta_archivo.write_text(
+              json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8",
+          )
+          print(f"Actualizado {ruta_archivo}: eur_ves = {payload['eur_ves']} ({fuente})")
           EOF
 
       - name: Guardar cambios en el repositorio
