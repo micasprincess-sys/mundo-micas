@@ -1281,11 +1281,10 @@
     function toBs(eur) { return fmt(eur * CONFIG.tasaBCV) + ' Bs'; }
     function toEur(eur) { return fmt(eur) + ' €'; }
 
-    function mediaHtml(src, emoji, alt) {
-      return src
-        ? `<img src="${src}" alt="${alt}" onerror="this.remove()" />${emoji}`
-        : emoji;
-    }
+   function mediaHtml(src, emoji, alt) {
+  if (!src) return `<span class="media-fallback">${emoji}</span>`;
+  return `<img src="${src}" alt="${alt}" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';" /><span class="media-fallback" style="display:none;">${emoji}</span>`;
+}
 
     function go(screen) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
