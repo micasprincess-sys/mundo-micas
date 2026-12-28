@@ -1,59 +1,191 @@
-name: Actualizar Tasa Euro BCV
+name: Actualizar tasa BCV
 
 on:
   schedule:
-    # Lunes a viernes a las 6:30 PM hora de Venezuela (22:30 UTC)
-    - cron: '30 22 * * 1-5'
+    - cron: '0 13 * * 1-5' # Lun-Vie ~9:00 AM VET (13:00 UTC)
+    - cron: '0 17 * * 1-5' # Lun-Vie ~1:00 PM VET (17:00 UTC)
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  actualizar:
+  actualizar-tasa:
     runs-on: ubuntu-latest
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
 
-      - name: Consultar Euro BCV y actualizar tasa.json
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependencias
+        run: pip install requests beautifulsoup4 urllib3
+
+      - name: Obtener tasa del Euro (BCV + respaldos)
+        env:
+          RUTA_TASA: mundo-micas/mundo-micas/tasa.json
         run: |
-          python3 - <<'EOF'
-          import json, re, ssl, urllib.request
-          from datetime import datetime, timezone
+          python - <<'EOF'
+          import datetime
+          import json
+          import os
+          import re
+          import time
+          from pathlib import Path
 
-          url = "https://www.bcv.org.ve/"
-          ctx = ssl.create_default_context()
-          ctx.check_hostname = False
-          ctx.verify_mode = ssl.CERT_NONE
+          import requests
+          from bs4 import BeautifulSoup
+          from requests.adapters import HTTPAdapter
+          from urllib3.util.retry import Retry
 
-          req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-          html = urllib.request.urlopen(req, context=ctx, timeout=25).read().decode("utf-8", errors="ignore")
+          ruta_archivo = Path(os.environ["RUTA_TASA"])
 
-          match = re.search(r'id=["\']euro["\'].*?<strong>\s*([0-9.,]+)\s*</strong>', html, re.S | re.I)
-          if not match:
-              raise SystemExit("No se encontró el valor del Euro en la página del BCV.")
+          def crear_sesion():
+              session = requests.Session()
+              reintentos = Retry(
+                  total=3,
+                  backoff_factor=2,
+                  status_forcelist=[429, 500, 502, 503, 504],
+                  allowed_methods=["GET"],
+              )
+              adapter = HTTPAdapter(max_retries=reintentos)
+              session.mount("https://", adapter)
+              session.mount("http://", adapter)
+              session.headers.update({
+                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+              })
+              return session
 
-          raw = match.group(1).strip().replace(".", "").replace(",", ".")
-          tasa = round(float(raw), 2)
-          if tasa <= 0:
-              raise SystemExit(f"Tasa inválida: {tasa}")
+          def parsear_numero(valor):
+              if valor is None:
+                  return None
+              if isinstance(valor, (int, float)):
+                  return round(float(valor), 4)
+              texto = re.sub(r"[^\d,\.]", "", str(valor).strip())
+              if not texto:
+                  return None
+              if "," in texto and "." in texto:
+                  texto = texto.replace(".", "").replace(",", ".")
+              elif "," in texto:
+                  texto = texto.replace(",", ".")
+              try:
+                  num = float(texto)
+                  return round(num, 4) if num > 0 else None
+              except ValueError:
+                  return None
 
-          data = {
-              "eur_ves": tasa,
-              "actualizado": datetime.now(timezone.utc).strftime("%Y-%m-%d")
+          def consultar_bcv(sesion):
+              url = "https://www.bcv.org.ve/"
+              for intento in range(1, 4):
+                  try:
+                      resp = sesion.get(url, timeout=20, verify=False)
+                      resp.raise_for_status()
+                      soup = BeautifulSoup(resp.text, "html.parser")
+                      euro_box = soup.find(id="euro")
+                      if euro_box:
+                          strong = euro_box.find("strong")
+                          valor = parsear_numero(strong.get_text() if strong else euro_box.get_text())
+                          if valor:
+                              return valor, "bcv.org.ve"
+                      texto = soup.get_text(" ", strip=True)
+                      match = re.search(r"EUR\s*([\d,\.]+)", texto)
+                      if match:
+                          valor = parsear_numero(match.group(1))
+                          if valor:
+                              return valor, "bcv.org.ve"
+                  except Exception as exc:
+                      print(f"BCV intento {intento} falló: {exc}")
+                  time.sleep(3 * intento)
+              return None, None
+
+          def consultar_dolarapi(sesion):
+              try:
+                  resp = sesion.get("https://ve.dolarapi.com/v1/cotizaciones/euro", timeout=15)
+                  resp.raise_for_status()
+                  data = resp.json()
+                  valor = parsear_numero(data.get("promedio") or data.get("venta") or data.get("compra"))
+                  if valor:
+                      return valor, "ve.dolarapi.com"
+              except Exception as exc:
+                  print(f"dolarapi falló: {exc}")
+              return None, None
+
+          def consultar_pydolarve(sesion):
+              endpoints = [
+                  "https://pydolarve.org/api/v1/dollar?monitor=bcv",
+                  "https://pydolarve.org/api/v1/euro?monitor=bcv",
+              ]
+              for url in endpoints:
+                  try:
+                      resp = sesion.get(url, timeout=15)
+                      resp.raise_for_status()
+                      data = resp.json()
+                      if "monitors" in data and isinstance(data["monitors"], dict):
+                          for key in ("eur", "euro", "bcv"):
+                              if key in data["monitors"]:
+                                  item = data["monitors"][key]
+                                  valor = parsear_numero(item.get("price") or item.get("last_update"))
+                                  if valor:
+                                      return valor, "pydolarve.org"
+                      valor = parsear_numero(data.get("price") or data.get("promedio"))
+                      if valor:
+                          return valor, "pydolarve.org"
+                  except Exception as exc:
+                      print(f"pydolarve ({url}) falló: {exc}")
+              return None, None
+
+          requests.packages.urllib3.disable_warnings()
+          sesion = crear_sesion()
+
+          tasa_eur = None
+          fuente = None
+          for fn in (consultar_bcv, consultar_dolarapi, consultar_pydolarve):
+              tasa_eur, fuente = fn(sesion)
+              if tasa_eur:
+                  break
+
+          if not tasa_eur:
+              raise RuntimeError("No se pudo obtener la tasa del Euro desde BCV ni desde las APIs de respaldo.")
+
+          anterior = {}
+          if ruta_archivo.exists():
+              try:
+                  anterior = json.loads(ruta_archivo.read_text(encoding="utf-8"))
+              except Exception:
+                  anterior = {}
+
+          ahora_utc = datetime.datetime.now(datetime.timezone.utc).isoformat()
+          payload = {
+              "moneda": "EUR",
+              "tasa_eur_bs": tasa_eur,
+              "fuente": fuente,
+              "actualizado_utc": ahora_utc,
           }
 
-          with open("mundo-micas/mundo-micas/tasa.json", "w", encoding="utf-8") as f:
-              json.dump(data, f, indent=2)
-              f.write("\n")
+          ruta_archivo.parent.mkdir(parents=True, exist_ok=True)
 
-          print(f"Tasa Euro BCV actualizada a: {tasa}")
+          # Solo reescribir si cambió la tasa (o si el archivo no existía)
+          if anterior.get("tasa_eur_bs") != tasa_eur or not ruta_archivo.exists():
+              ruta_archivo.write_text(
+                  json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+                  encoding="utf-8",
+              )
+              print(f"Actualizado {ruta_archivo}: EUR = {tasa_eur} Bs ({fuente})")
+          else:
+              print(f"Sin cambios en tasa EUR ({tasa_eur} Bs). No se reescribe {ruta_archivo}.")
           EOF
 
       - name: Guardar cambios en el repositorio
         run: |
+          if git diff --quiet; then
+            echo "No hay cambios para guardar."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add mundo-micas/mundo-micas/tasa.json
-          git diff --cached --quiet || (git commit -m "chore: actualizar tasa Euro BCV" && git push)
+          git commit -m "chore: actualizar tasa EUR BCV"
+          git push
