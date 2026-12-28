@@ -1533,6 +1533,19 @@
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
 
+    fetch('./tasa.json', { cache: 'no-store' })
+  .then((r) => (r.ok ? r.json() : null))
+  .then((d) => {
+    const tasa = Number(d && d.eur_ves);
+    if (!Number.isFinite(tasa) || tasa <= 0) return;
+    CONFIG.tasaBCV = tasa;
+    if (typeof applyOrnCorners === 'function') applyOrnCorners();
+    if (typeof renderHomeRate === 'function') renderHomeRate();
+    if (typeof renderCatalog === 'function') renderCatalog();
+    if (typeof renderCart === 'function') renderCart();
+    if (typeof updateCartBadge === 'function') updateCartBadge();
+  })
+  .catch(() => {});
     applyOrnCorners();
     renderHomeRate();
     renderCatalog();
