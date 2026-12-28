@@ -2,8 +2,8 @@ name: Actualizar tasa BCV
 
 on:
   schedule:
-    - cron: '0 13 * * 1-5' # Lun-Vie ~9:00 AM VET (13:00 UTC)
-    - cron: '0 17 * * 1-5' # Lun-Vie ~1:00 PM VET (17:00 UTC)
+    - cron: '0 23 * * 1-5' # Lun-Vie ~7:00 PM VET (23:00 UTC)
+    - cron: '0 12 * * 1-5' # Lun-Vie ~8:00 AM VET (12:00 UTC)
   workflow_dispatch:
 
 permissions:
