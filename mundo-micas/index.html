@@ -686,58 +686,50 @@
       background: linear-gradient(135deg, #3B0B59, #A62B87);
       color: var(--gold-light);
     }
-   @media (min-width: 768px) {
+  @media (min-width: 768px) {
   body,
   .app,
   .app-shell,
   .screen,
   .container,
   main {
-    max-width: 1080px !important;
-    width: 100% !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
+    max-width: 1080px;
+    margin: 0 auto;
   }
 
   #homeHero,
   .hero {
-    max-height: 360px !important;
-    overflow: hidden !important;
-    border-radius: 20px !important;
+    max-height: 360px;
+    overflow: hidden;
+    border-radius: 20px;
   }
 
   .hero-art {
-    width: 100% !important;
-    height: 360px !important;
-    object-fit: cover !important;
-    object-position: center 20% !important;
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    object-position: center 20%;
   }
 
   #catalogGrid,
   .catalog-grid,
   .products-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 18px !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
   }
 
   .bottom-nav,
   .nav-bar,
   .mobile-nav {
-    position: sticky !important;
-    top: 10px !important;
-    bottom: auto !important;
-    border-radius: 14px !important;
-    margin: 10px auto !important;
-    max-width: 680px !important;
+    border-radius: 14px;
+    margin: 10px auto;
+    max-width: 680px;
   }
 
   .detail-card,
   .detail-layout,
   .orn-content {
-    display: grid !important;
-    grid-template-columns: minmax(280px, 1fr) minmax(300px, 1.2fr) !important;
-    gap: 24px !important;
-    align-items: start !important;
+    gap: 24px;
   }
 }
   </style>
