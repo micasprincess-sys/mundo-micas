@@ -687,6 +687,46 @@
       color: var(--gold-light);
     }
     .nav-icon { font-size: 18px; }
+    @media (min-width: 768px) {
+  body,
+  .app,
+  .app-shell,
+  .screen,
+  .container,
+  main {
+    max-width: 1200px !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  #catalogGrid,
+  .catalog-grid,
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+  }
+
+  .bottom-nav,
+  .nav-bar,
+  .mobile-nav {
+    position: sticky !important;
+    top: 0 !important;
+    bottom: auto !important;
+    border-radius: 14px !important;
+    margin: 12px auto !important;
+    max-width: 720px !important;
+  }
+
+  .detail-card,
+  .detail-layout,
+  .orn-content {
+    display: grid !important;
+    grid-template-columns: minmax(280px, 1fr) minmax(300px, 1.2fr) !important;
+    gap: 24px !important;
+    align-items: start !important;
+  }
+}
   </style>
 </head>
 <body>
@@ -1350,10 +1390,9 @@
       const filtered = CONFIG.productos.filter(p => {
         const matchTienda = currentFilter === 'Todos' || p.tienda === currentFilter;
         const matchLinea =
-          currentFilter === 'Micas Princess' ||
-          p.tienda !== 'Micas Toys' ||
-          currentRebornFilter === 'Todos' ||
-          p.linea === currentRebornFilter;
+      currentFilter === 'Micas Princess' ||
+      currentRebornFilter === 'Todos' ||
+      (p.tienda === 'Micas Toys' && p.linea === currentRebornFilter);
         const matchQuery =
           p.nombre.toLowerCase().includes(q) ||
           p.tienda.toLowerCase().includes(q) ||
