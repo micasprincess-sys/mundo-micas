@@ -686,36 +686,49 @@
       background: linear-gradient(135deg, #3B0B59, #A62B87);
       color: var(--gold-light);
     }
-    .nav-icon { font-size: 18px; }
-    @media (min-width: 768px) {
+   @media (min-width: 768px) {
   body,
   .app,
   .app-shell,
   .screen,
   .container,
   main {
-    max-width: 1200px !important;
+    max-width: 1080px !important;
     width: 100% !important;
     margin-left: auto !important;
     margin-right: auto !important;
+  }
+
+  #homeHero,
+  .hero {
+    max-height: 360px !important;
+    overflow: hidden !important;
+    border-radius: 20px !important;
+  }
+
+  .hero-art {
+    width: 100% !important;
+    height: 360px !important;
+    object-fit: cover !important;
+    object-position: center 20% !important;
   }
 
   #catalogGrid,
   .catalog-grid,
   .products-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 20px !important;
+    gap: 18px !important;
   }
 
   .bottom-nav,
   .nav-bar,
   .mobile-nav {
     position: sticky !important;
-    top: 0 !important;
+    top: 10px !important;
     bottom: auto !important;
     border-radius: 14px !important;
-    margin: 12px auto !important;
-    max-width: 720px !important;
+    margin: 10px auto !important;
+    max-width: 680px !important;
   }
 
   .detail-card,
