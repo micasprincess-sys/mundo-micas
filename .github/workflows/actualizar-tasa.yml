@@ -26,7 +26,7 @@ jobs:
 
       - name: Obtener tasa del Euro (BCV + respaldos)
         env:
-          RUTA_TASA: mundo-micas/tasa.json
+          RUTA_TASA: tasa.json
         run: |
           python - <<'EOF'
           import datetime
@@ -172,6 +172,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add mundo-micas/tasa.json
+          git add tasa.json
           git commit -m "chore: actualizar tasa EUR BCV"
           git push
